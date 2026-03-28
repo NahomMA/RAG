@@ -106,7 +106,7 @@ store = SimpleVectorStore(model_embed)
 store.add(chunks)
 
 
-# ---------- Problem 2e-f: query embedding + retrieval ----------
+# query embedding + retrieval
 print("\n" + "="*60)
 print("PROBLEM 2e-f: QUERY EMBEDDING & RETRIEVED CHUNKS")
 print("="*60)
@@ -145,7 +145,7 @@ with open("results/problem2_retrieval.jsonl", "w") as f:
 print(f"\nSaved {len(retrieval_records)} retrieval results to results/problem2_retrieval.jsonl")
 
 
-# ---------- Problem 4c: chunk size & overlap effect ----------
+# chunk size & overlap effect
 print("\n" + "="*60)
 print("PROBLEM 4c: CHUNK SIZE & OVERLAP COMPARISON")
 print("="*60)
@@ -185,7 +185,7 @@ with open("results/problem4c_chunk_experiment.jsonl", "w") as f:
 print(f"\nSaved chunk experiment to results/problem4c_chunk_experiment.jsonl")
 
 
-# ---------- Problem 3b-d: grounded vs ungrounded ----------
+# grounded vs ungrounded
 print("\n" + "="*60)
 print("PROBLEM 3: GROUNDED vs UNGROUNDED")
 print("="*60)
@@ -196,11 +196,11 @@ cfg = {**model_cfg, "temperature": 0.3, "top_p": 0.9, "do_sample": True}
 for i, (q, truth) in enumerate(zip(rag_queries, ground_truths)):
     rag_prompt, retrieved = build_rag_prompt(q, store)
 
-    # (b) with retrieval
+    # with retrieval
     grounded = llm_inf.generate_response(
         RAG_SYSTEM, rag_prompt, llm_inf.model, llm_inf.tokenizer, cfg
     )
-    # (c) without retrieval
+    # without retrieval
     ungrounded = llm_inf.generate_response(
         NO_RAG_SYSTEM, q, llm_inf.model, llm_inf.tokenizer, cfg
     )
